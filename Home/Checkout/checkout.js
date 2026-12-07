@@ -4370,7 +4370,15 @@ citySelect?.addEventListener("change", loadBarangays);
 
 barangaySelect?.addEventListener("change", () => {
 
+  updateAddressDropdownState();
+
   saveCustomerCheckoutInfo();
+
+});
+
+fullAddressInput?.addEventListener("input", () => {
+
+  updateAddressDropdownState();
 
 });
 
@@ -4809,10 +4817,10 @@ async function loadCustomerCheckoutInfo() {
         if (courierSelect) {
 
           courierSelect.value = "";
-
           selectedCourier = "";
-
         }
+
+        updateAddressDropdownState();
 
         updateCustomerQuickView();
 
