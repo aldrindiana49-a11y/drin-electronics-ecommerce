@@ -559,14 +559,141 @@ function renderCheckout() {
   updateTotalsDisplay();
 }
 
+function updateAddressDropdownState() {
+
+  const hasArea = Boolean(areaGroupSelect?.value);
+
+  const hasProvince =
+    hasArea && Boolean(provinceSelect?.value);
+
+  const hasCity =
+    hasProvince && Boolean(citySelect?.value);
+
+  const hasBarangay =
+    hasCity && Boolean(barangaySelect?.value);
+
+  const fields = [
+    {
+      input: areaGroupSelect,
+      enabled: true,
+      label: "Select Delivery Area"
+    },
+    {
+      input: provinceSelect,
+      enabled: hasArea,
+      label: hasArea
+        ? "Select Province"
+        : "Select Delivery Area first"
+    },
+    {
+      input: citySelect,
+      enabled: hasProvince,
+      label: hasProvince
+        ? "Select City / Municipality"
+        : "Select Province first"
+    },
+    {
+      input: barangaySelect,
+      enabled: hasCity,
+      label: hasCity
+        ? "Select Barangay"
+        : "Select City first"
+    }
+  ];
+
+  let nextFieldFound = false;
+
+  fields.forEach(({ input, enabled, label }) => {
+
+    if (!input) return;
+
+    input.disabled = customerSaved || !enabled;
+
+    input.classList.toggle(
+      "address-locked",
+      !enabled
+    );
+
+    const isNext =
+      !customerSaved &&
+      enabled &&
+      !input.value &&
+      !nextFieldFound;
+
+    input.classList.toggle(
+      "address-next",
+      isNext
+    );
+
+    if (isNext) nextFieldFound = true;
+
+    const placeholder =
+      input.querySelector('option[value=""]');
+
+    if (placeholder) {
+      placeholder.textContent = label;
+    }
+
+  });
+
+  if (fullAddressInput) {
+
+    fullAddressInput.disabled =
+      customerSaved || !hasBarangay;
+
+    fullAddressInput.classList.toggle(
+      "address-locked",
+      !hasBarangay
+    );
+
+    // LOCK COURIER UNTIL ADDRESS IS COMPLETE
+    if (courierSelect) {
+
+      const addressComplete =
+        hasBarangay &&
+        Boolean(fullAddressInput?.value.trim());
+
+      courierSelect.disabled = !addressComplete;
+
+      courierSelect.classList.toggle(
+        "address-locked",
+        !addressComplete
+      );
+
+      const placeholder =
+        courierSelect.querySelector('option[value=""]');
+
+      if (placeholder) {
+        placeholder.textContent = addressComplete
+          ? "Select Courier"
+          : "Complete Delivery Address first";
+      }
+
+    }
+
+    fullAddressInput.classList.toggle(
+      "address-next",
+      !customerSaved &&
+      hasBarangay &&
+      !fullAddressInput.value.trim()
+    );
+
+  }
+}
+
 function loadAreaGroups() {
-  resetSelect(areaGroupSelect);
+
+  resetSelect(areaGroupSelect, "Select Delivery Area");
+
   AREA_GROUPS.forEach((group) => {
     const opt = document.createElement("option");
     opt.value = group;
     opt.textContent = group;
     areaGroupSelect.appendChild(opt);
   });
+
+  updateAddressDropdownState();
+
 }
 
 function loadProvinces() {
@@ -593,6 +720,7 @@ function loadProvinces() {
   });
 
   updateCourierOptions();
+  updateAddressDropdownState();
 }
 
 function loadCities() {
@@ -617,6 +745,7 @@ function loadCities() {
     });
 
   updateCourierOptions();
+  updateAddressDropdownState();
 }
 
 function loadBarangays() {
@@ -639,7 +768,9 @@ function loadBarangays() {
   });
 
   updateCourierOptions();
+  updateAddressDropdownState();
 }
+
 
 function updateCourierOptions() {
   const currentValue = courierSelect?.value || "";
@@ -2041,24 +2172,24 @@ function focusCustomerEdit() {
 }
 
 function markRequiredFields(fields) {
-  let firstEmpty = null;
 
+  // Remove previous validation errors
   fields.forEach((field) => {
     if (!field) return;
 
     field.classList.remove("input-error");
+  });
 
-    if (!field.value || !field.value.trim()) {
-      field.classList.add("input-error");
-
-      if (!firstEmpty) {
-        firstEmpty = field;
-      }
-    }
+  // Find only the first incomplete field
+  const firstEmpty = fields.find((field) => {
+    return field && !String(field.value || "").trim();
   });
 
   if (firstEmpty) {
+
     enableCustomerEdit();
+
+    firstEmpty.classList.add("input-error");
 
     firstEmpty.scrollIntoView({
       behavior: "smooth",
@@ -4584,6 +4715,8 @@ function enableCustomerEdit() {
   }
 
   customerSaved = false;
+
+  updateAddressDropdownState();
 }
 
 async function loadCustomerCheckoutInfo() {
