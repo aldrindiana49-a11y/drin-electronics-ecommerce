@@ -830,6 +830,8 @@ function updateCourierOptions() {
   courierSelect.value = "";
   selectedCourier = "";
 
+  togglePayment(false);
+
   if (courierStatus) {
     if (parcelWeight > 50) {
 
@@ -884,7 +886,7 @@ function showOrderModal(title, message, showLoader = false) {
 
   if (okBtn) {
     okBtn.style.display = showLoader ? "none" : "inline-block";
-
+    okBtn.style.marginTop = "18px";
     const isStockAlert =
       title === "Stock Updated — Please Review" ||
       title === "Stock No Longer Available";
@@ -939,8 +941,18 @@ function togglePayment(enabled = false) {
 
     if (!paymentBox) return;
 
-    paymentBox.style.display =
-      enabled ? "" : "none";
+    paymentBox.style.display = "";
+
+    paymentBox.style.opacity =
+      enabled ? "1" : "0.5";
+
+    paymentBox.style.cursor =
+      enabled ? "pointer" : "not-allowed";
+
+    paymentBox.classList.toggle(
+      "payment-locked",
+      !enabled
+    );
 
     if (!paymentBox.dataset.courierLockAdded) {
       paymentBox.dataset.courierLockAdded = "true";
@@ -2771,7 +2783,10 @@ async function placeOrder() {
     showOrderModal(
       currentShippingQuote?.overweight
         ? "Parcel Too Heavy for Same Day Delivery"
-        : "Same Day Delivery Not Available",
+        : selectedCourierNow === "Same Day Delivery / Lalamove"
+          ? "Same Day Delivery Not Available"
+          : "Outside Delivery Coverage",
+
       currentShippingQuote?.overweight
         ? "Same Day Delivery is only available for parcels up to 20kg. Please choose SPX Standard Delivery."
         : selectedCourierNow === "Same Day Delivery / Lalamove"
@@ -3105,9 +3120,13 @@ async function placeOrder() {
 
   if (currentShippingQuote?.unsupportedArea) {
     showOrderModal(
+
       currentShippingQuote?.overweight
         ? "Parcel Too Heavy for Same Day Delivery"
-        : "Same Day Delivery Not Available",
+        : selectedCourierNow === "Same Day Delivery / Lalamove"
+          ? "Same Day Delivery Not Available"
+          : "Outside Delivery Coverage",
+
       currentShippingQuote?.overweight
         ? "Same Day Delivery is only available for parcels up to 20kg. Please choose SPX Standard Delivery."
         : selectedCourierNow === "Same Day Delivery / Lalamove"
@@ -4369,6 +4388,8 @@ provinceSelect?.addEventListener("change", loadCities);
 citySelect?.addEventListener("change", loadBarangays);
 
 barangaySelect?.addEventListener("change", () => {
+
+  updateCourierOptions();
 
   updateAddressDropdownState();
 
