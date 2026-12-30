@@ -230,56 +230,60 @@
 
       </div>
 
-      <h3>Payment Method</h3>
+      <div id="paymentMethodSection" class="payment-section" style="display: none;">
 
-      <div class="payment-options">
+        <h3>Payment Method</h3>
 
-        <label>
-          <input type="radio" name="payment" value="COD">
+        <div class="payment-options">
 
-          <span>
-            <strong>Cash on Delivery</strong><br>
-            <small>
-              Pay the delivery rider upon receiving your order.
-            </small>
-          </span>
-        </label>
+          <label>
+            <input type="radio" name="payment" value="COD">
 
-        <label>
-          <input type="radio" name="payment" value="ONLINE" />
-          <div>
-            <strong>Online Payment</strong>
-            <p class="payment-sub">Credit / Debit • E-Wallet • QR • OTC</p>
-          </div>
-        </label>
+            <span>
+              <strong>Cash on Delivery</strong><br>
+              <small>
+                Pay the delivery rider upon receiving your order.
+              </small>
+            </span>
+          </label>
 
-        <label>
-          <input type="radio" name="payment" value="SKYRO" />
+          <label>
+            <input type="radio" name="payment" value="ONLINE" />
+            <div>
+              <strong>Online Payment</strong>
+              <p class="payment-sub">Credit / Debit • E-Wallet • QR • OTC</p>
+            </div>
+          </label>
 
-          <div>
-            <strong>Skyro Installment</strong>
+          <label>
+            <input type="radio" name="payment" value="SKYRO" />
 
-            <p class="payment-sub">
-              Apply for flexible installment payment
-            </p>
+            <div>
+              <strong>Skyro Installment</strong>
 
-            <p class="payment-sub">
-              ⚠ Shipping fee is not included in Skyro financing.
-              It will be paid separately via Cash on Delivery upon delivery.
-            </p>
-          </div>
-        </label>
+              <p class="payment-sub">
+                Apply for flexible installment payment
+              </p>
 
-        <label id="overTheCounterOption">
-          <input type="radio" name="payment" value="OVER_THE_COUNTER">
+              <p class="payment-sub">
+                ⚠ Shipping fee is not included in Skyro financing.
+                It will be paid separately via Cash on Delivery upon delivery.
+              </p>
+            </div>
+          </label>
 
-          <span>
-            <strong>Over The Counter</strong><br>
-            <small>
-              Pay at the store when your order is ready for pickup.
-            </small>
-          </span>
-        </label>
+          <label id="overTheCounterOption">
+            <input type="radio" name="payment" value="OVER_THE_COUNTER">
+
+            <span>
+              <strong>Over The Counter</strong><br>
+              <small>
+                Pay at the store when your order is ready for pickup.
+              </small>
+            </span>
+          </label>
+
+        </div>
 
       </div>
 
@@ -499,7 +503,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <script src="checkout.js?v=1000065" defer></script>
+  <script src="checkout.js?v=1000066" defer></script>
 </body>
 
 </html>

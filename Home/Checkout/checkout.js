@@ -391,6 +391,23 @@ function updateParcelEstimate() {
 }
 
 function setShippingUI(status, message, fee = null) {
+
+  // SHOW PAYMENT ONLY WHEN SHIPPING IS READY
+  const paymentSection =
+    document.getElementById("paymentMethodSection");
+
+  if (paymentSection) {
+
+    const canShowPayment =
+      status === "ready" &&
+      Boolean(selectedCourier) &&
+      !getMissingCustomerField();
+
+    paymentSection.style.display =
+      canShowPayment ? "block" : "none";
+
+  }
+
   if (shippingRow) {
     shippingRow.classList.remove("loading", "ready", "failed");
     if (status) shippingRow.classList.add(status);
@@ -646,30 +663,8 @@ function updateAddressDropdownState() {
       !hasBarangay
     );
 
-    // LOCK COURIER UNTIL ADDRESS IS COMPLETE
-    if (courierSelect) {
-
-      const addressComplete =
-        hasBarangay &&
-        Boolean(fullAddressInput?.value.trim());
-
-      courierSelect.disabled = !addressComplete;
-
-      courierSelect.classList.toggle(
-        "address-locked",
-        !addressComplete
-      );
-
-      const placeholder =
-        courierSelect.querySelector('option[value=""]');
-
-      if (placeholder) {
-        placeholder.textContent = addressComplete
-          ? "Select Courier"
-          : "Complete Delivery Address first";
-      }
-
-    }
+    // DYNAMIC COURIER VALIDATION
+    updateCustomerCourierUI();
 
     fullAddressInput.classList.toggle(
       "address-next",
@@ -1367,7 +1362,16 @@ function isAddressComplete() {
 }
 
 function scheduleShippingQuote() {
+
   clearTimeout(shippingQuoteTimer);
+
+  // HIDE PAYMENT WHILE CHECKING SHIPPING
+  const paymentSection =
+    document.getElementById("paymentMethodSection");
+
+  if (paymentSection) {
+    paymentSection.style.display = "none";
+  }
 
   currentShippingFee = null;
   currentShippingQuote = null;
@@ -3962,6 +3966,343 @@ function updateDeliveryAddressUI() {
   }, 300);
 }
 
+// ==========================================
+// DYNAMIC COMPLETE DETAILS BUTTON
+// ==========================================
+
+const customerWarning = document.createElement("div");
+
+customerWarning.id = "customerWarning";
+
+customerWarning.style.cssText = `
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+`;
+
+customerWarning.innerHTML = `
+  <div
+    id="customerWarningText"
+    role="status"
+    style="
+      color: #9a3412;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    "
+  >
+    ⚠️ Please complete your customer and
+    delivery details first.
+  </div>
+
+  <button
+    type="button"
+    id="completeDetailsBtn"
+    style="
+      width: 100%;
+      padding: 13px;
+      background: #c2410c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    "
+  >
+    ✏️ Complete Details
+  </button>
+`;
+
+courierSelect?.before(customerWarning);
+
+const completeDetailsBtn =
+  document.getElementById("completeDetailsBtn");
+
+const customerWarningText =
+  document.getElementById("customerWarningText");
+
+
+// ==========================================
+// CHECK CUSTOMER DETAILS
+// ==========================================
+
+function getMissingCustomerField() {
+
+  if (nameInput.value.trim().length < 2) {
+    return {
+      field: nameInput,
+      message: "Please enter your complete name."
+    };
+  }
+
+  if (!/^09\d{9}$/.test(phoneInput.value.trim())) {
+    return {
+      field: phoneInput,
+      message: "Please enter a valid mobile number."
+    };
+  }
+
+  const validEmail =
+    /^[a-zA-Z0-9_+-]+(?:\.[a-zA-Z0-9_+-]+)*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+  if (!validEmail.test(emailInput.value.trim())) {
+    return {
+      field: emailInput,
+      message: "Please enter a valid email address."
+    };
+  }
+
+  const addressFields = [
+    areaGroupSelect,
+    provinceSelect,
+    citySelect,
+    barangaySelect
+  ];
+
+  for (const field of addressFields) {
+
+    if (!field.value.trim()) {
+      return {
+        field: field,
+        message: "Please complete your delivery address."
+      };
+    }
+
+  }
+
+  if (fullAddressInput.value.trim().length < 5) {
+    return {
+      field: fullAddressInput,
+      message: "Please enter your complete street address."
+    };
+  }
+
+  return null;
+}
+
+
+// ==========================================
+// AUTOMATIC BUTTON SWITCHING
+// ==========================================
+
+// ==========================================
+// AUTOMATIC COURIER SELECTION
+// ==========================================
+
+let autoCourierTimer = null;
+
+const autoCourierBox =
+  document.createElement("div");
+
+autoCourierBox.id = "autoCourierBox";
+
+autoCourierBox.style.cssText = `
+  display: none;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+`;
+
+courierSelect?.before(autoCourierBox);
+
+
+function updateCustomerCourierUI() {
+
+  if (!courierSelect) return;
+
+  clearTimeout(autoCourierTimer);
+
+  const missing = getMissingCustomerField();
+
+  // INCOMPLETE CUSTOMER DETAILS
+  if (missing) {
+
+    customerWarning.style.display = "block";
+
+    customerWarningText.textContent =
+      "⚠️ Please complete your customer and delivery details before selecting a courier.";
+
+    courierSelect.style.display = "none";
+    courierSelect.disabled = true;
+
+    autoCourierBox.style.display = "none";
+
+    const paymentSection =
+      document.getElementById("paymentMethodSection");
+
+    if (paymentSection) {
+      paymentSection.style.display = "none";
+    }
+
+    if (selectedCourier || courierSelect.value) {
+
+      courierSelect.value = "";
+      selectedCourier = "";
+
+      togglePayment(false);
+      scheduleShippingQuote();
+
+    }
+
+    return;
+  }
+
+  // CUSTOMER DETAILS COMPLETE
+  customerWarning.style.display = "none";
+
+  courierSelect.disabled = false;
+
+  courierSelect.classList.remove(
+    "address-locked"
+  );
+
+  // COUNT AVAILABLE COURIERS
+  const availableCouriers =
+    Array.from(courierSelect.options).filter(
+      option => option.value && !option.disabled
+    );
+
+  // ONLY ONE COURIER AVAILABLE
+  if (availableCouriers.length === 1) {
+
+    const courier = availableCouriers[0];
+
+    courierSelect.style.display = "none";
+
+    autoCourierBox.style.display = "block";
+
+    autoCourierBox.textContent =
+      `✅ ${courier.textContent} — Automatically Selected`;
+
+    // PREVENT DUPLICATE SHIPPING REQUESTS
+    if (
+      courierSelect.value === courier.value &&
+      selectedCourier === courier.value
+    ) {
+      return;
+    }
+
+    autoCourierTimer = setTimeout(() => {
+
+      if (getMissingCustomerField()) return;
+
+      if (
+        !courierSelect.contains(courier) ||
+        courier.disabled
+      ) return;
+
+      courierSelect.value = courier.value;
+
+      courierSelect.dispatchEvent(
+        new Event("change", {
+          bubbles: true
+        })
+      );
+
+    }, 600);
+
+    return;
+  }
+
+  // MULTIPLE COURIERS AVAILABLE
+  if (availableCouriers.length > 1) {
+
+    autoCourierBox.style.display = "none";
+
+    courierSelect.style.display = "";
+    courierSelect.disabled = false;
+
+    const placeholder =
+      courierSelect.querySelector('option[value=""]');
+
+    if (placeholder) {
+      placeholder.textContent = "Select Courier";
+    }
+
+    return;
+  }
+
+  // NO COURIER AVAILABLE
+  courierSelect.style.display = "none";
+
+  autoCourierBox.style.display = "block";
+
+  autoCourierBox.textContent =
+    "⚠️ No available courier for this delivery address.";
+
+}
+
+
+// ==========================================
+// COMPLETE DETAILS BUTTON CLICK
+// ==========================================
+
+completeDetailsBtn?.addEventListener("click", () => {
+
+  const missing = getMissingCustomerField();
+
+  if (!missing) {
+    updateCustomerCourierUI();
+    return;
+  }
+
+  // AUTOMATIC OPEN AND EDIT
+  enableCustomerEdit();
+
+  missing.field.classList.add("input-error");
+
+  setTimeout(() => {
+
+    missing.field.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    missing.field.focus({
+      preventScroll: true
+    });
+
+  }, 200);
+
+});
+
+
+// ==========================================
+// REAL-TIME VALIDATION
+// ==========================================
+
+[
+  nameInput,
+  phoneInput,
+  emailInput,
+  areaGroupSelect,
+  provinceSelect,
+  citySelect,
+  barangaySelect,
+  fullAddressInput
+].forEach((input) => {
+
+  if (!input) return;
+
+  input.addEventListener(
+    "input",
+    updateCustomerCourierUI
+  );
+
+  input.addEventListener(
+    "change",
+    updateCustomerCourierUI
+  );
+
+});
 
 courierSelect?.addEventListener("change", function () {
 
@@ -4399,6 +4740,18 @@ barangaySelect?.addEventListener("change", () => {
 
 fullAddressInput?.addEventListener("input", () => {
 
+  // RESET PREVIOUS SHIPPING DETAILS
+  if (selectedCourier || courierSelect.value) {
+
+    courierSelect.value = "";
+    selectedCourier = "";
+
+    togglePayment(false);
+
+    scheduleShippingQuote();
+
+  }
+
   updateAddressDropdownState();
 
 });
@@ -4694,18 +5047,35 @@ function updateCustomerQuickView() {
 }
 
 function toggleCustomerDetails() {
-  const body = document.getElementById("customerDetailsBody");
-  const btn = document.getElementById("toggleCustomerBtn");
+
+  const body =
+    document.getElementById("customerDetailsBody");
+
+  const btn =
+    document.getElementById("toggleCustomerBtn");
 
   if (!body) return;
 
-  body.classList.toggle("collapsed");
+  if (body.classList.contains("collapsed")) {
 
-  if (btn) {
-    btn.textContent = body.classList.contains("collapsed")
-      ? "Read More"
-      : "Show Less";
+    // OPEN AND AUTOMATICALLY ENABLE EDITING
+    enableCustomerEdit();
+
+    if (btn) {
+      btn.textContent = "Show Less";
+    }
+
+  } else {
+
+    // COLLAPSE CUSTOMER DETAILS
+    body.classList.add("collapsed");
+
+    if (btn) {
+      btn.textContent = "Read More";
+    }
+
   }
+
 }
 
 function enableCustomerEdit() {
