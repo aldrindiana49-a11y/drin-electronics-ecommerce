@@ -1808,12 +1808,6 @@ Actual shipping fee depends on final parcel size, weight, route, waiting time, a
       `;
     }
 
-    document.querySelector(".checkout-summary")
-      ?.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-
     closeOrderModal();
 
   } catch (error) {
@@ -3997,19 +3991,23 @@ customerWarning.innerHTML = `
     delivery details first.
   </div>
 
-  <button
+    <button
     type="button"
     id="completeDetailsBtn"
     style="
-      width: 100%;
-      padding: 13px;
-      background: #c2410c;
-      color: white;
+      display: block;
+      width: fit-content;
+      min-height: 44px;
+      margin: 12px auto 0 auto;
+      padding: 10px 22px;
+      background: #C2410C;
+      color: #ffffff;
       border: none;
       border-radius: 8px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
     "
   >
     ✏️ Complete Details
@@ -4023,7 +4021,6 @@ const completeDetailsBtn =
 
 const customerWarningText =
   document.getElementById("customerWarningText");
-
 
 // ==========================================
 // CHECK CUSTOMER DETAILS
@@ -4191,6 +4188,11 @@ function updateCustomerCourierUI() {
     }
 
     autoCourierTimer = setTimeout(() => {
+
+      // WAIT UNTIL CUSTOMER FINISHES TYPING
+      if (document.activeElement === fullAddressInput) {
+        return;
+      }
 
       if (getMissingCustomerField()) return;
 
@@ -4735,6 +4737,23 @@ barangaySelect?.addEventListener("change", () => {
   updateAddressDropdownState();
 
   saveCustomerCheckoutInfo();
+
+});
+
+// ==========================================
+// WAIT UNTIL CUSTOMER FINISHES ADDRESS
+// ==========================================
+
+fullAddressInput?.addEventListener("focus", () => {
+
+  clearTimeout(autoCourierTimer);
+  clearTimeout(shippingQuoteTimer);
+
+});
+
+fullAddressInput?.addEventListener("blur", () => {
+
+  updateCustomerCourierUI();
 
 });
 

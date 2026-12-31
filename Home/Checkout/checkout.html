@@ -75,12 +75,8 @@
 
         <div class="customer-actions">
 
-          <button type="button" id="saveCustomerBtn">
-            Save
-          </button>
-
           <button type="button" id="toggleCustomerBtn" onclick="toggleCustomerDetails()">
-            Read More
+            Edit Details
           </button>
 
         </div>
@@ -195,6 +191,35 @@
 
           <small class="helper-text lalamove-only" id="pinStatus">
             Search and pin your exact location to calculate your estimated Same Day Delivery fee.
+          </small>
+
+          <!-- SAVE & CONTINUE BUTTON -->
+
+          <button type="button" id="saveCustomerBtn" style="
+                display: block;
+                width: fit-content;
+                min-height: 44px;
+                margin: 16px auto 0 auto;
+                padding: 10px 22px;
+                background: #C2410C;
+                color: #ffffff;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+              ">
+            Save &amp; Continue →
+          </button>
+
+          <small style="
+              display: block;
+              text-align: center;
+              font-size: 12px;
+              color: #64748b;
+              margin-top: 8px;
+            ">
+            Save your details to view available delivery options.
           </small>
 
         </div>
@@ -503,7 +528,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <script src="checkout.js?v=1000066" defer></script>
+  <script src="checkout.js?v=1000067" defer></script>
 </body>
 
 </html>
