@@ -3090,3 +3090,267 @@ body {
     max-height: 28px;
   }
 }
+
+/* ==========================================
+   DRIN ELECTRONICS
+   HOMEPAGE DESKTOP CATEGORY SIDEBAR
+========================================== */
+
+@media (min-width: 1025px) {
+
+  /* MAIN HOMEPAGE LAYOUT */
+
+  .main-content:has(> #categorySection) {
+    display: grid;
+
+    grid-template-columns:
+      210px minmax(0, 1fr);
+
+    column-gap: 18px;
+
+    max-width: 1540px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 18px;
+    box-sizing: border-box;
+    align-items: start;
+  }
+
+  /* MAIN SHOPPING CONTENT */
+
+  .main-content:has(> #categorySection)>.banner-section,
+  .main-content:has(> #categorySection)>#trendingProductsSection,
+  .main-content:has(> #categorySection)>#hotDealsSection,
+  .main-content:has(> #categorySection)>#productsSection {
+    grid-column: 2;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* LEFT CATEGORY SIDEBAR */
+
+  #categorySection {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+
+    position: sticky;
+    top: calc(var(--navbar-height) + 16px);
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 16px 0 0;
+    padding: 12px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    box-shadow:
+      0 3px 12px rgba(0, 0, 0, 0.05);
+
+    box-sizing: border-box;
+    align-self: start;
+  }
+
+  /* CATEGORY HEADER */
+
+  #categorySection .shortcut-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 5px;
+    margin-bottom: 12px;
+    padding: 8px 6px 12px;
+
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  #categorySection .shortcut-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+  }
+
+  #categorySection .shortcut-header h2::before {
+    content: "📂 ";
+  }
+
+  #categorySection .shortcut-view-all {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0891b2;
+  }
+
+  /* REMOVE HORIZONTAL ARROWS */
+
+  #categorySection .shortcut-scroll-btn {
+    display: none !important;
+  }
+
+  /* VERTICAL CATEGORY LIST */
+
+  #categorySection .shortcut-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+
+    width: 100%;
+
+    max-height: calc(100vh - var(--navbar-height) - 145px);
+
+    gap: 4px !important;
+    padding: 0 4px 0 0;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+
+    box-sizing: border-box;
+  }
+
+  /* CATEGORY ITEM */
+
+  #categorySection .shortcut-item.category-image-card {
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    min-height: 50px;
+
+    flex: 0 0 auto !important;
+
+    gap: 10px;
+    padding: 7px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    box-shadow: none;
+
+    text-decoration: none;
+    box-sizing: border-box;
+
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  /* CATEGORY THUMBNAIL */
+
+  #categorySection .category-image-box {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+
+    flex-shrink: 0;
+
+    background: #f8fafc !important;
+    border-radius: 7px;
+
+    overflow: hidden;
+  }
+
+  #categorySection .category-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* CATEGORY NAME */
+
+  #categorySection .shortcut-label {
+    display: block !important;
+
+    flex: 1;
+
+    width: auto !important;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 17px;
+
+    color: #334155;
+
+    text-align: left !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* HOVER EFFECT */
+
+  #categorySection .category-image-card:hover,
+  #categorySection .category-image-card:focus-visible {
+    background: #ecfeff !important;
+    border-color: #a5f3fc !important;
+    transform: none !important;
+  }
+
+  #categorySection .category-image-card:hover .shortcut-label {
+    color: #0e7490;
+  }
+
+  /* CATEGORY SCROLLBAR */
+
+  #categorySection .shortcut-grid::-webkit-scrollbar {
+    display: block;
+    width: 4px;
+  }
+
+  #categorySection .shortcut-grid::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+
+  #categorySection .shortcut-grid::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+}
+
+/* ==========================================
+   HIDE DUPLICATE CATEGORY MENU
+   DESKTOP HOMEPAGE ONLY
+========================================== */
+
+@media (min-width: 1025px) {
+
+  body:has(.main-content > #categorySection) .sidebar-links li:has(#toggleCategoryMenu) {
+    display: none !important;
+  }
+
+}
+
+/* ==========================================
+   TEMPORARILY HIDE DRIN ACADEMY
+   UNDER DEVELOPMENT
+========================================== */
+
+.sidebar-academy-link {
+  display: none !important;
+}
+
+/* HIDE ALL PRODUCTS IN SIDEBAR MENU */
+
+.sidebar-links li:has(a[onclick*="showAllProducts"]) {
+  display: none !important;
+}

@@ -5237,3 +5237,280 @@ body {
     width: 140px;
   }
 }
+
+/* ==========================================
+   DESKTOP PRODUCT VOUCHER SIDEBAR
+   DRIN ELECTRONICS
+========================================== */
+
+@media (min-width: 1025px) {
+
+  /* THREE COLUMN PRODUCT LAYOUT */
+
+  .product-container:has(> .voucher-section .voucher-card) {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 1fr) clamp(175px, 16vw, 220px);
+
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  /* RIGHT VOUCHER SIDEBAR */
+
+  .product-container>.voucher-section {
+    grid-column: 3;
+    grid-row: 1;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    align-self: start;
+    box-sizing: border-box;
+  }
+
+  /* HIDE EMPTY VOUCHER SECTION */
+
+  .product-container>.voucher-section:not(:has(.voucher-card)) {
+    display: none !important;
+  }
+
+  /* REMOVE DESKTOP DROPDOWN */
+
+  .product-container>.voucher-section .voucher-toggle-btn {
+    display: none !important;
+  }
+
+  /* REMOVE LEFT AND RIGHT ARROWS */
+
+  .product-container>.voucher-section .voucher-nav {
+    display: none !important;
+  }
+
+  /* ALWAYS VISIBLE VOUCHER PANEL */
+
+  .product-container>.voucher-section .voucher-panel {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* VOUCHER HEADER */
+
+  .product-container>.voucher-section .voucher-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 14px;
+    padding: 12px 6px;
+
+    background: linear-gradient(135deg,
+        #f97316,
+        #c2410c);
+
+    border-radius: 10px;
+  }
+
+  .product-container>.voucher-section .voucher-header h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .product-container>.voucher-section .voucher-header h3::before {
+    content: "🎟️ ";
+  }
+
+  /* VERTICAL VOUCHER LIST */
+
+  .product-container>.voucher-section .voucher-list {
+    display: flex !important;
+    flex-direction: column !important;
+
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+
+    width: 100%;
+    max-height: 650px;
+
+    gap: 14px !important;
+    padding: 3px 5px 12px !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  /* VOUCHER TICKET DESIGN */
+
+  .product-container>.voucher-section .voucher-card {
+    --voucher-color: #c2410c;
+    --voucher-bg: #fff7ed;
+    --voucher-border: #fdba74;
+
+    position: relative;
+
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    padding: 16px 10px !important;
+
+    background: var(--voucher-bg) !important;
+
+    border: 1.5px dashed var(--voucher-border) !important;
+
+    border-radius: 12px !important;
+
+    text-align: center;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  /* ORANGE VOUCHER */
+
+  .product-container>.voucher-section .voucher-card:nth-child(4n+1) {
+    --voucher-color: #c2410c;
+    --voucher-bg: #fff7ed;
+    --voucher-border: #fdba74;
+  }
+
+  /* BLUE VOUCHER */
+
+  .product-container>.voucher-section .voucher-card:nth-child(4n+2) {
+    --voucher-color: #1d4ed8;
+    --voucher-bg: #eff6ff;
+    --voucher-border: #93c5fd;
+  }
+
+  /* PURPLE VOUCHER */
+
+  .product-container>.voucher-section .voucher-card:nth-child(4n+3) {
+    --voucher-color: #7e22ce;
+    --voucher-bg: #faf5ff;
+    --voucher-border: #d8b4fe;
+  }
+
+  /* GREEN VOUCHER */
+
+  .product-container>.voucher-section .voucher-card:nth-child(4n+4) {
+    --voucher-color: #15803d;
+    --voucher-bg: #f0fdf4;
+    --voucher-border: #86efac;
+  }
+
+  /* TICKET SIDE CUTOUTS */
+
+  .product-container>.voucher-section .voucher-card::before,
+  .product-container>.voucher-section .voucher-card::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 16px;
+    height: 16px;
+
+    background: #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .product-container>.voucher-section .voucher-card::before {
+    left: -8px;
+  }
+
+  .product-container>.voucher-section .voucher-card::after {
+    right: -8px;
+  }
+
+  /* DISCOUNT AMOUNT */
+
+  .product-container>.voucher-section .voucher-card strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--voucher-color);
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  /* MINIMUM SPEND */
+
+  .product-container>.voucher-section .voucher-card span {
+    display: block;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 12px;
+  }
+
+  /* CLAIM BUTTON */
+
+  .product-container>.voucher-section .voucher-card button {
+    display: block;
+    width: fit-content;
+    min-width: 100px;
+    max-width: 100%;
+    margin: 0 auto;
+
+    padding: 9px 20px;
+
+    background: var(--voucher-color);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: filter 0.2s ease;
+  }
+
+  /* HOVER EFFECT */
+
+  .product-container>.voucher-section .voucher-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 5px 12px rgba(0, 0, 0, 0.09);
+  }
+
+  .product-container>.voucher-section .voucher-card button:hover {
+    filter: brightness(0.9);
+  }
+
+  /* SCROLLBAR */
+
+  .product-container>.voucher-section .voucher-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .product-container>.voucher-section .voucher-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+
+}
