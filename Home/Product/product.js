@@ -1902,30 +1902,78 @@ if (voucherSectionEl && desktopVoucherSlotEl) {
 
 
   function moveVoucherByScreen() {
-    const isDesktop = window.innerWidth > 768;
 
-    if (isDesktop) {
-      desktopVoucherSlotEl.appendChild(voucherSectionEl);
-    } else {
+    const isDesktop = window.innerWidth >= 1025;
+
+    const isTablet =
+      window.innerWidth > 768 &&
+      window.innerWidth < 1025;
+
+    const productContainer =
+      document.querySelector(".product-container");
+
+    const voucherToggle =
+      document.getElementById("voucherToggle");
+
+    const voucherPanel =
+      document.getElementById("voucherPanel");
+
+    // DESKTOP - RIGHT SIDEBAR
+    if (isDesktop && productContainer) {
+
+      productContainer.appendChild(
+        voucherSectionEl
+      );
+
+    }
+
+    // TABLET - EXISTING DROPDOWN
+    else if (isTablet) {
+
+      desktopVoucherSlotEl.appendChild(
+        voucherSectionEl
+      );
+
+    }
+
+    // MOBILE - ORIGINAL SWIPE LOCATION
+    else {
+
       voucherOriginalPosition.parentNode.insertBefore(
         voucherSectionEl,
         voucherOriginalPosition.nextSibling
       );
+
     }
 
-    const voucherToggle = document.getElementById("voucherToggle");
-    const voucherPanel = document.getElementById("voucherPanel");
-
+    // VOUCHER DISPLAY SETTINGS
     if (voucherToggle && voucherPanel) {
-      if (isDesktop) {
+
+      if (isTablet) {
+
         voucherPanel.hidden = true;
-        voucherToggle.textContent = "🎟 View Vouchers ▾";
-        voucherToggle.setAttribute("aria-expanded", "false");
+
+        voucherToggle.textContent =
+          "🎟 View Vouchers ▾";
+
+        voucherToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
       } else {
+
         voucherPanel.hidden = false;
-        voucherToggle.setAttribute("aria-expanded", "true");
+
+        voucherToggle.setAttribute(
+          "aria-expanded",
+          "true"
+        );
+
       }
+
     }
+
   }
 
 
